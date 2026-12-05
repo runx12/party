@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Holiday Boat Party VI — RSVP</title>
-<meta name="description" content="Holiday Boat Party VI · Newport Harbor · Dec 12. RSVP by Dec 5.">
+<meta name="description" content="Holiday Boat Party VI · Newport Harbor · Dec 12. RSVPs are closed.">
 <style>
 :root{
   /* Palette pulled from the flyer */
@@ -69,6 +69,18 @@ body::after{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;o
 .start-btn:hover .big-txt,.start-btn:focus-visible .big-txt{animation:none}
 @keyframes blink{0%,70%{opacity:1}70.01%,100%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.start-btn .big-txt{animation:none}}
+
+/* Closed state */
+.closed-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:9px 18px;border:1px solid var(--btn-border-idle);color:var(--btn-idle)}
+.start-btn.closed{cursor:default}
+.start-btn.closed .big-txt{animation:none}
+.start-btn.closed .big-txt::before{content:none}
+.start-btn.closed:hover{transform:translate(-50%,-50%) skewX(-8deg);box-shadow:0 0 0 2px var(--pink),0 0 22px rgba(232,80,158,.55),0 0 46px rgba(245,158,78,.25)}
+.closed-msg{display:flex;flex-direction:column;gap:6px}
+.closed-msg .h{font-size:24px;font-weight:700;letter-spacing:-.4px}
+.closed-msg .s{font-size:15px;color:rgba(248,249,249,.85)}
+.closed-msg a{color:var(--orange);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(245,158,78,.5);white-space:nowrap}
+.closed-msg a:hover{color:var(--pink)}
 
 /* Action bar under banner */
 .action-bar{padding:26px 36px;border-bottom:1px solid var(--border);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -182,22 +194,23 @@ body::after{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;o
 
 <header class="header">
   <div class="brand"><span class="logo">original</span><span class="brand-tag">Holiday Boat Party VI</span></div>
-  <button class="btn btn-primary" onclick="openRsvp('Yes')">RSVP</button>
+  <span class="closed-tag">RSVPs closed</span>
 </header>
 
 <section class="banner">
   <img src="banner.jpg" alt="Twelve Holiday Boat Party VI — Newport Harbor, Dec 12th, arrive before 7:30 PM" width="2000" height="1119">
-  <button class="start-btn" onclick="openRsvp('Yes')" aria-label="RSVP">
-    <span class="big-txt">Press Start</span>
-    <span class="small-txt">to RSVP</span>
-  </button>
+  <div class="start-btn closed" role="note">
+    <span class="big-txt">RSVPs Closed</span>
+    <span class="small-txt">See you Dec 12</span>
+  </div>
 </section>
 
 <section class="action-bar">
-  <button class="btn btn-primary btn-lg" onclick="openRsvp('Yes')">I'll be there</button>
-  <button class="btn btn-secondary btn-lg" onclick="openRsvp('No')">Can't make it</button>
-  <span class="countdown" id="countdown"></span>
-  <span class="rsvp-by">RSVP by <span class="js-rsvpby"></span></span>
+  <div class="closed-msg">
+    <div class="h">RSVPs are closed.</div>
+    <div class="s">Already RSVP'd? You're on the list — see you Dec 12. Need to change your RSVP or add a guest? Contact Adam at <a href="tel:+15625371559">(562) 537-1559</a>.</div>
+  </div>
+  <span class="countdown rsvp-by" id="countdown"></span>
 </section>
 
 <section class="stats-bar" id="details"></section>
@@ -224,91 +237,13 @@ body::after{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;o
 </main>
 
 <footer class="footer-bar">
-  <span class="footer-count">RSVP by <span class="js-rsvpby"></span></span>
+  <span class="footer-count">RSVPs closed</span>
   <span class="footer-brand">■ XII — BUILDING CULTURE FORWARD ■</span>
 </footer>
 
-<!-- RSVP modal -->
-<div class="overlay" id="overlay" onclick="if(event.target===this)closeRsvp()">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div id="formView">
-      <div class="modal-head">
-        <div><div class="label">RSVP</div><h3 id="modalTitle"></h3></div>
-        <button class="close" onclick="closeRsvp()" aria-label="Close">×</button>
-      </div>
-      <form class="modal-body" id="rsvpForm" novalidate>
-        <div class="field">
-          <label>Will you be there?</label>
-          <div class="toggle">
-            <button type="button" data-v="Yes" onclick="setAttending('Yes')">Yes, I'm in</button>
-            <button type="button" data-v="No" onclick="setAttending('No')">Can't make it</button>
-          </div>
-        </div>
-        <div class="field" id="fName">
-          <label for="name">Your full name</label>
-          <input id="name" name="name" autocomplete="name" required maxlength="80">
-        </div>
-        <div class="row2">
-          <div class="field" id="fEmail">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" maxlength="120">
-          </div>
-          <div class="field" id="fPhone">
-            <label for="phone">Phone</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
-          </div>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="office">Office</label>
-            <select id="office" name="office"></select>
-          </div>
-          <div class="field yes-only">
-            <label for="guests">Bringing a guest?</label>
-            <select id="guests" name="guests" onchange="syncGuest()">
-              <option value="0">Just me</option>
-              <option value="1">+1 guest</option>
-            </select>
-          </div>
-        </div>
-        <div class="field yes-only" id="fGuestName" style="display:none">
-          <label for="guestName">Guest's full name</label>
-          <input id="guestName" name="guestName" maxlength="80" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="notes">Notes <span class="opt">— optional</span></label>
-          <textarea id="notes" name="notes" maxlength="500" placeholder="Dietary needs, questions, anything else"></textarea>
-        </div>
-        <div class="field yes-only" id="fFootwear">
-          <label class="check-field">
-            <input type="checkbox" id="footwear">
-            <span><strong>I understand the footwear rules.</strong> No high heels, leather soles, novelty skate shoes, platforms, wedges, or bare feet on board — for me and my guest.</span>
-          </label>
-        </div>
-        <div class="hp" aria-hidden="true"><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-        <div class="error" id="formError"></div>
-        <div class="submit-row">
-          <button type="button" class="btn btn-secondary" onclick="closeRsvp()">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="submitBtn">Send RSVP</button>
-        </div>
-        <p class="hint">Already RSVP'd? Submit again with the same email or phone to change your answer.</p>
-      </form>
-    </div>
-    <div class="success" id="successView">
-      <div class="check">✓</div>
-      <h3 id="successTitle"></h3>
-      <p id="successMsg"></p>
-      <div class="warning" id="successWarning">
-        <div class="label">⚠ Footwear reminder</div>
-        <p id="successFootwear"></p>
-      </div>
-      <button class="btn btn-primary" onclick="closeRsvp()">Done</button>
-    </div>
-  </div>
-</div>
-
 <script>
 /* ===================== EDIT THIS BLOCK ===================== */
+// RSVPs are closed. This link is still used to show the headcount.
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyg5xhWMx9d4CuXN4_-DXBBvM07OBxXjcvfe9EnDeYZmXI5z3ttnmytW1Ke8rdea1zW2A/exec';
 const EVENT = {
   start:  '2026-12-12T19:30:00-08:00',   // used for the countdown
@@ -339,12 +274,10 @@ const EVENT = {
 /* =========================================================== */
 
 const $ = id => document.getElementById(id);
-let attending = 'Yes';
 
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 function render(){
-  document.querySelectorAll('.js-rsvpby').forEach(el => el.textContent = EVENT.rsvpBy);
   $('aboutHeading').textContent = EVENT.aboutHeading;
   $('about').innerHTML = EVENT.about.map(p => `<p>${esc(p)}</p>`).join('');
   $('facts').innerHTML = EVENT.facts.map(f => `<li><span class="k">${esc(f.k)}</span><span>${esc(f.v)}</span></li>`).join('');
@@ -355,14 +288,12 @@ function render(){
   }).join('');
   $('footwearText').textContent = EVENT.footwear;
   $('footwearTip').textContent = EVENT.footwearTip;
-  $('successFootwear').textContent = EVENT.footwear;
-  $('office').innerHTML = EVENT.offices.map(o => `<option>${esc(o)}</option>`).join('');
-  $('office').value = EVENT.defaultOffice;
   countdown();
 }
 
 function countdown(){
-  const days = Math.ceil((new Date(EVENT.start) - new Date()) / 864e5);
+  const day = d => { const x = new Date(d); x.setHours(0,0,0,0); return x; };
+  const days = Math.round((day(EVENT.start) - day(new Date())) / 864e5);
   $('countdown').textContent = isNaN(days) ? '' : days > 1 ? `${days} days to go` : days === 1 ? 'Tomorrow' : days === 0 ? 'Tonight' : '';
 }
 
@@ -373,97 +304,6 @@ async function loadHeadcount(){
     if (d.ok) { $('hcGoing').textContent = d.going; $('hcTotal').textContent = d.total; $('headcount').hidden = false; }
   } catch (e) { /* headcount is optional — fail quietly */ }
 }
-
-function syncGuest(){
-  $('fGuestName').style.display = (attending === 'Yes' && $('guests').value === '1') ? '' : 'none';
-}
-
-function setAttending(v){
-  attending = v;
-  document.querySelectorAll('.toggle button').forEach(b => {
-    b.classList.remove('on-yes', 'on-no');
-    if (b.dataset.v === v) b.classList.add(v === 'Yes' ? 'on-yes' : 'on-no');
-  });
-  document.querySelectorAll('.yes-only').forEach(el => { if (el.id !== 'fGuestName') el.style.display = v === 'Yes' ? '' : 'none'; });
-  syncGuest();
-  $('modalTitle').textContent = v === 'Yes' ? "Let's get you on the boat." : "Sorry you'll miss it.";
-}
-
-function openRsvp(v){
-  $('formView').style.display = '';
-  $('successView').style.display = 'none';
-  $('formError').classList.remove('show');
-  setAttending(v);
-  try { // prefill from a previous RSVP on this device
-    const saved = JSON.parse(localStorage.getItem('xii-party-rsvp') || 'null');
-    if (saved) ['name','email','phone'].forEach(k => { if (saved[k] && !$(k).value) $(k).value = saved[k]; });
-    if (saved && EVENT.offices.includes(saved.office)) $('office').value = saved.office;
-  } catch (e) {}
-  $('overlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-  setTimeout(() => $('name').focus(), 50);
-}
-
-function closeRsvp(){
-  $('overlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRsvp(); });
-
-function showError(msg){ $('formError').textContent = msg; $('formError').classList.add('show'); }
-
-$('rsvpForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  ['fName','fEmail','fPhone','fGuestName','fFootwear'].forEach(id => $(id).classList.remove('invalid'));
-  $('formError').classList.remove('show');
-
-  const yes = attending === 'Yes';
-  const guests = yes ? $('guests').value : '0';
-  const data = {
-    attending,
-    name:      $('name').value.trim(),
-    email:     $('email').value.trim(),
-    phone:     $('phone').value.trim(),
-    office:    $('office').value,
-    guests,
-    guestName: guests === '1' ? $('guestName').value.trim() : '',
-    notes:     $('notes').value.trim(),
-    footwear:  yes ? $('footwear').checked : false,
-    website:   $('website').value,
-  };
-
-  if (!data.name) { $('fName').classList.add('invalid'); return showError('Please enter your name.'); }
-  if (!data.email && !data.phone) { $('fEmail').classList.add('invalid'); $('fPhone').classList.add('invalid'); return showError('Please enter an email or phone number.'); }
-  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { $('fEmail').classList.add('invalid'); return showError('That email doesn\'t look right.'); }
-  if (guests === '1' && !data.guestName) { $('fGuestName').classList.add('invalid'); return showError('Please enter your guest\'s full name.'); }
-  if (yes && !data.footwear) { $('fFootwear').classList.add('invalid'); return showError('Please confirm you understand the footwear rules.'); }
-  if (!SCRIPT_URL.startsWith('https://')) return showError('RSVPs aren\'t connected yet — the page owner needs to add the Apps Script URL.');
-
-  const btn = $('submitBtn');
-  btn.disabled = true; btn.textContent = 'Sending…';
-  try {
-    // text/plain avoids a CORS preflight, which Apps Script can't answer.
-    const r = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
-    let res;
-    try { res = await r.json(); } catch (_) { throw new Error('Couldn\'t reach the server. Please try again.'); }
-    if (!res.ok) throw new Error(res.error || 'Something went wrong. Please try again.');
-    try { localStorage.setItem('xii-party-rsvp', JSON.stringify({ name: data.name, email: data.email, phone: data.phone, office: data.office })); } catch (e) {}
-    const first = esc(data.name.split(' ')[0]);
-    const upd = res.updated ? 'Your RSVP was updated. ' : '';
-    $('successTitle').innerHTML = yes ? `You're on the list, ${first}.` : `Thanks for letting us know, ${first}.`;
-    $('successMsg').textContent = yes
-      ? upd + (data.guestName ? `${data.guestName} is on the list too. ` : '') + 'Arrive by 7:30 — doors close on time. Bring warm layers.'
-      : upd + "We'll miss you. If plans change, just RSVP again.";
-    $('successWarning').style.display = yes ? '' : 'none';
-    $('formView').style.display = 'none';
-    $('successView').style.display = 'block';
-    loadHeadcount();
-  } catch (err) {
-    showError(err instanceof TypeError ? 'Couldn\'t reach the server. Check your connection and try again.' : err.message);
-  } finally {
-    btn.disabled = false; btn.textContent = 'Send RSVP';
-  }
-});
 
 render();
 loadHeadcount();
