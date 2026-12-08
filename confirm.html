@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm your spot — Holiday Boat Party VI</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Confirm your spot for Holiday Boat Party VI · Sat, Dec 12 · Newport Landing.">
+<style>
+:root{
+  /* Palette pulled from the flyer */
+  --bg:#0E1F3F;            /* flyer night-sky navy */
+  --bg-deep:#0A1730;
+  --off-white:#F8F9F9;
+  --pink:#E8509E;          /* lettering magenta */
+  --orange:#F59E4E;        /* lettering orange */
+  --purple:#7A2FB8;        /* lettering outline */
+  --grad:linear-gradient(90deg,var(--pink),var(--orange));
+  --text-muted:rgba(248,249,249,.62);
+  --border:rgba(232,80,158,.24);
+  --border2:rgba(232,80,158,.1);
+  --card-bg:rgba(255,255,255,.05);
+  --btn-idle:#A9A6B8; --btn-border-idle:rgba(169,166,184,.45);
+  --amber:#EF9F27; --green:#2DC48E; --red:#F05252;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--off-white)}
+body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:.4;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange)}
+
+/* Header */
+.header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);
+  height:65px;padding:0 36px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:14px}
+.logo{font-size:28px;font-weight:700;letter-spacing:-1px;line-height:1}
+.brand-tag{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange)}
+
+/* Buttons */
+.btn{font-family:inherit;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:9px 18px;background:transparent;cursor:pointer;transition:all .15s;border-radius:0}
+.btn-primary{border:1px solid var(--pink);color:var(--pink)}
+.btn-primary:hover{background:var(--grad);border-color:transparent;color:var(--bg-deep)}
+.btn-secondary{border:1px solid var(--btn-border-idle);color:var(--btn-idle)}
+.btn-secondary:hover{border-color:var(--orange);color:var(--orange)}
+.btn-lg{font-size:11px;padding:16px 30px;letter-spacing:2.5px}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* Banner */
+.banner{position:relative;width:100%;line-height:0;border-bottom:1px solid var(--border)}
+.banner img{width:100%;height:auto;display:block}
+
+/* PRESS START — game title-screen button, sits on the star reflection in the water */
+.start-btn{position:absolute;left:80%;top:50%;transform:translate(-50%,-50%) skewX(-8deg);
+  font-family:inherit;font-style:italic;font-weight:900;text-transform:uppercase;line-height:1;
+  font-size:clamp(11px,2.3vw,38px);letter-spacing:.06em;
+  padding:.55em .9em .5em;cursor:pointer;border-radius:0;
+  background:rgba(8,10,28,.62);border:2px solid transparent;
+  background-clip:padding-box;
+  box-shadow:0 0 0 2px var(--pink),0 0 22px rgba(232,80,158,.55),0 0 46px rgba(245,158,78,.25);
+  display:flex;flex-direction:column;align-items:center;gap:.35em;transition:transform .15s,box-shadow .15s}
+.start-btn .big-txt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 6px rgba(232,80,158,.6));animation:blink 1.4s steps(1,end) infinite;white-space:nowrap}
+.start-btn .big-txt::before{content:"▶ ";font-size:.7em;vertical-align:.12em}
+.start-btn .small-txt{font-style:normal;font-size:.32em;letter-spacing:.35em;color:var(--off-white);opacity:.85;white-space:nowrap}
+.start-btn:hover,.start-btn:focus-visible{transform:translate(-50%,-50%) skewX(-8deg) scale(1.06);outline:none;
+  box-shadow:0 0 0 2px var(--orange),0 0 30px rgba(245,158,78,.7),0 0 60px rgba(232,80,158,.45)}
+.start-btn:hover .big-txt,.start-btn:focus-visible .big-txt{animation:none}
+@keyframes blink{0%,70%{opacity:1}70.01%,100%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.start-btn .big-txt{animation:none}}
+
+/* Closed state */
+.closed-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:9px 18px;border:1px solid var(--btn-border-idle);color:var(--btn-idle)}
+.start-btn.closed{cursor:default}
+.start-btn.closed .big-txt{animation:none}
+.start-btn.closed .big-txt::before{content:none}
+.start-btn.closed:hover{transform:translate(-50%,-50%) skewX(-8deg);box-shadow:0 0 0 2px var(--pink),0 0 22px rgba(232,80,158,.55),0 0 46px rgba(245,158,78,.25)}
+.closed-msg{display:flex;flex-direction:column;gap:6px}
+.closed-msg .h{font-size:24px;font-weight:700;letter-spacing:-.4px}
+.closed-msg .s{font-size:15px;color:rgba(248,249,249,.85)}
+.closed-msg a{color:var(--orange);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(245,158,78,.5);white-space:nowrap}
+.closed-msg a:hover{color:var(--pink)}
+
+/* Action bar under banner */
+.action-bar{padding:26px 36px;border-bottom:1px solid var(--border);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.countdown{margin-left:8px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange)}
+.rsvp-by{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted)}
+
+/* Details grid */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
+.stat-card{padding:22px 28px;border-right:1px solid var(--border)}
+.stat-card:first-child{padding-left:36px}
+.stat-card:last-child{border-right:none}
+.stat-card .label{margin-bottom:8px}
+.stat-value{font-size:22px;font-weight:700;letter-spacing:-.5px;line-height:1.2}
+.stat-sub{font-size:12px;color:var(--text-muted);margin-top:4px}
+.stat-sub a,.stat-value a{color:inherit;text-decoration:none}
+.stat-sub a{border-bottom:1px solid rgba(245,158,78,.5)}
+.stat-sub a:hover{color:var(--orange)}
+
+/* Content */
+.content{display:grid;grid-template-columns:1.2fr 1fr;border-bottom:1px solid var(--border);flex:1}
+.section{padding:40px 36px}
+.section + .section{border-left:1px solid var(--border)}
+.section h2{font-size:26px;font-weight:700;letter-spacing:-.5px;margin:10px 0 14px}
+.section p{color:rgba(248,249,249,.85);max-width:560px}
+.section p + p{margin-top:12px}
+.facts{list-style:none;margin-top:18px}
+.facts li{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid var(--border2)}
+.facts li:last-child{border-bottom:none}
+.facts .k{flex:0 0 92px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pink);padding-top:3px}
+
+.warning{border:1px solid rgba(239,159,39,.55);background:rgba(239,159,39,.08);padding:22px 24px}
+.warning .label{color:var(--amber);display:flex;align-items:center;gap:8px}
+.warning h3{font-size:20px;font-weight:700;letter-spacing:-.3px;margin:8px 0 10px}
+.warning p{color:rgba(248,249,249,.88);font-size:14px}
+.warning .tip{margin-top:10px;color:var(--amber);font-size:13px;font-weight:600}
+
+.headcount{display:flex;gap:40px;margin-top:30px}
+.big{font-size:36px;font-weight:700;letter-spacing:-1px;line-height:1}
+.big.glow{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(232,80,158,.4))}
+
+/* Footer */
+.footer-bar{position:sticky;bottom:0;z-index:1;background:var(--bg);border-top:1px solid var(--border);
+  padding:11px 36px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.footer-count{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange)}
+.footer-brand{font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(248,249,249,.25)}
+
+
+/* Confirmation page */
+.banner.slim img{max-height:none}
+.card{margin:0;padding:34px 36px;border-bottom:1px solid var(--border);background:rgba(232,80,158,.05)}
+.card h1{font-size:30px;font-weight:700;letter-spacing:-.6px;line-height:1.15;margin:10px 0 8px}
+.card .sub{font-size:16px;color:rgba(248,249,249,.85);max-width:640px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:12px;margin-top:22px}
+.choice{font-family:inherit;text-align:left;cursor:pointer;background:transparent;border:1px solid var(--btn-border-idle);color:var(--off-white);padding:16px 18px;border-radius:0;transition:all .15s}
+.choice .n{display:block;font-size:40px;font-weight:900;font-style:italic;line-height:1;letter-spacing:-1px}
+.choice .t{display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--btn-idle);margin-top:8px}
+.choice:hover{border-color:var(--pink)}
+.choice.on{border-color:var(--pink);background:rgba(232,80,158,.12);box-shadow:0 0 22px rgba(232,80,158,.25)}
+.choice.on .n{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.choice.on .t{color:var(--pink)}
+.choice:disabled{cursor:default;opacity:.55}
+.guest{margin-top:16px;max-width:480px;display:none}
+.guest label{display:block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:7px}
+.guest input{width:100%;font-family:inherit;font-size:16px;color:var(--off-white);background:var(--card-bg);border:1px solid var(--border);border-radius:0;padding:12px 14px;outline:none}
+.guest input:focus{border-color:var(--pink)}
+.save-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px}
+.msg{font-size:15px;font-weight:600}
+.msg.ok{color:var(--green)} .msg.err{color:var(--red)}
+.deadline{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange)}
+.sec{padding:40px 36px;border-bottom:1px solid var(--border)}
+.sec h2{font-size:26px;font-weight:700;letter-spacing:-.5px;margin:10px 0 12px}
+.sec p{color:rgba(248,249,249,.86);max-width:760px}
+.sec p + p{margin-top:10px}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:start}
+.mood{display:grid;grid-template-columns:1fr;gap:8px;margin-top:18px;max-width:760px}
+.mood figure{margin:0;overflow:hidden;background:var(--card-bg);display:none}
+.mood figure.loaded{display:block}
+.mood img{width:100%;height:auto;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:7px 12px;border:1px solid rgba(245,158,78,.45);color:var(--orange);background:rgba(245,158,78,.07)}
+.list{list-style:none;margin-top:14px;max-width:760px}
+.list li{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid var(--border2)}
+.list li:last-child{border-bottom:none}
+.list .k{flex:0 0 110px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pink);padding-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+a.btn{text-decoration:none;display:inline-block}
+.note{font-size:13px;color:var(--text-muted);margin-top:12px}
+@media (max-width:820px){
+  .header,.footer-bar{padding-left:20px;padding-right:20px}
+  .brand-tag,.footer-brand{display:none}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .stat-card,.stat-card:first-child{padding:18px 20px}
+  .stat-card:nth-child(2){border-right:none}
+  .stat-card:nth-child(-n+2){border-bottom:1px solid var(--border)}
+  .stat-value{font-size:18px}
+  .card,.sec{padding-left:20px;padding-right:20px}
+  .card h1{font-size:25px}
+  .choices{grid-template-columns:repeat(3,1fr);gap:8px}
+  .choice{padding:14px 12px}.choice .n{font-size:32px}.choice .t{font-size:9px;letter-spacing:1px}
+  .two{grid-template-columns:1fr;gap:26px}
+  .list .k{flex-basis:84px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand"><span class="logo">original</span><span class="brand-tag">Holiday Boat Party VI</span></div>
+  <span class="deadline" id="hdrDeadline"></span>
+</header>
+
+<section class="banner">
+  <img src="banner.jpg" alt="Twelve Holiday Boat Party VI — Newport Harbor, Dec 12th, arrive before 7:30 PM" width="2000" height="1119">
+</section>
+
+<!-- Confirmation card -->
+<section class="card" id="card">
+  <div class="label" id="cardLabel">Confirm your spot</div>
+  <h1 id="hello">Loading your RSVP…</h1>
+  <p class="sub" id="cardSub"></p>
+  <div id="confirmUi" hidden>
+    <div class="choices" role="radiogroup" aria-label="How many are coming?">
+      <button type="button" class="choice" data-n="0" role="radio"><span class="n">0</span><span class="t">Can't make it</span></button>
+      <button type="button" class="choice" data-n="1" role="radio"><span class="n">1</span><span class="t">Just me</span></button>
+      <button type="button" class="choice" data-n="2" role="radio"><span class="n">2</span><span class="t">Me + my guest</span></button>
+    </div>
+    <div class="guest" id="guestBox">
+      <label for="guestName">Guest's full name</label>
+      <input id="guestName" maxlength="80" autocomplete="off" placeholder="First and last name">
+    </div>
+    <div class="save-row">
+      <button type="button" class="btn btn-primary btn-lg" id="saveBtn">Confirm</button>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+  </div>
+</section>
+
+<section class="stats-bar" id="details"></section>
+
+<section class="sec">
+  <div class="two">
+    <div>
+      <div class="label">What to expect</div>
+      <h2>A cocktail-style evening, not a sit-down dinner.</h2>
+      <p>There will be <b>hors d'oeuvres and a dessert table</b>, so we recommend grabbing a bite before you board.</p>
+      <ul class="list">
+        <li><span class="k">Food</span><span>Hors d'oeuvres</span></li>
+        <li><span class="k">Sweets</span><span>Dessert table</span></li>
+        <li><span class="k">Drinks</span><span>Cash bar for alcohol. Cards accepted, and bring your ID.</span></li>
+        <li><span class="k">Program</span><span>Drinks, awards and the raffle casino games</span></li>
+        <li><span class="k">Raffle</span><span>Raffle tickets are handed out at the boat.</span></li>
+      </ul>
+    </div>
+    <div class="warning">
+      <div class="label">⚠ Footwear rule</div>
+      <h3>Safe shoes only on board</h3>
+      <p>Unsafe footwear, including but not limited to high heels, leather soles, novelty skate shoes, platform shoes, wedge-style shoes, and bare feet, is not safe and is prohibited on board any vessel.</p>
+      <p class="tip">Flat, rubber-soled shoes like sneakers or boat shoes are your best bet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label">Dress code</div>
+  <h2>Luxury Après-Ski</h2>
+  <p>Think cozy and polished, like the lodge after a day on the slopes. We'll be outdoors on the water, so warm layers win.</p>
+  <div class="tags"><span>Chunky knits</span><span>Turtlenecks</span><span>Puffer vests</span><span>Faux-fur trim</span><span>Tartan scarves</span><span>Beanies</span></div>
+  <div class="mood" id="mood"></div>
+  <p class="note">Keep the footwear rule in mind: no heels or leather-soled boots. Rubber soles only.</p>
+</section>
+
+<section class="sec">
+  <div class="label">Getting there</div>
+  <h2>Parking &amp; logistics</h2>
+  <ul class="list">
+    <li><span class="k">Arrive</span><span><b>By 7:30 PM.</b> Doors close at 7:30, and the party ends at 10:00 PM.</span></li>
+    <li><span class="k">Parking</span><span>Most lots and meters near Newport Landing charge a fee. The paid lots are the closest and easiest to find. Some have time limits, so check the signs before you park. We're on the water until 10 PM. Holiday lights cruises leave from Newport Landing every evening this month, so give yourself extra time to find a spot.</span></li>
+    <li><span class="k">Paying</span><span>Newport Beach meters and lots are cashless, so pay through the city's parking website or app. The privately owned valet structure takes cash, but it can't fit large pickup trucks, vans (including minivans), or large sedans.</span></li>
+    <li><span class="k">Rideshare</span><span>Planning to drink? Take a rideshare and leave the car at home.</span></li>
+  </ul>
+  <div class="btns" id="logBtns"></div>
+  <p class="note">Questions? Text <a href="tel:+15625371559" style="color:var(--orange)">Adam at (562) 537-1559</a>.</p>
+</section>
+
+<footer class="footer-bar">
+  <span class="footer-count" id="footDeadline"></span>
+  <span class="footer-brand">■ XII — BUILDING CULTURE FORWARD ■</span>
+</footer>
+
+<script>
+/* ===================== EDIT THIS BLOCK ===================== */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyg5xhWMx9d4CuXN4_-DXBBvM07OBxXjcvfe9EnDeYZmXI5z3ttnmytW1Ke8rdea1zW2A/exec';   // same /exec link as index.html
+const PARKING_MAP_URL = 'https://newportwhales.com/parking.html';                                     // venue's interactive parking map (button appears once filled in)
+const MOOD = ['apres-ski-mood-board.jpg'];
+const DEADLINE_TEXT = 'Thu, Dec 10';
+const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Newport+Landing+400+Main+St+Newport+Beach+CA+92661';
+/* =========================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const code = (new URLSearchParams(location.search).get('t') || '').replace(/[^A-Za-z0-9]/g, '');
+let pick = null, guestOnFile = '';
+
+// Static details
+$('details').innerHTML = [
+  ['Date','Saturday, Dec 12','2026'],
+  ['Time','Arrive by 7:30 PM','Doors close at 7:30 · Ends 10:00 PM'],
+  ['Location','Newport Landing',`<a href="${MAPS_URL}" target="_blank" rel="noopener">400 Main St., Newport Beach, CA 92661 ↗</a>`],
+  ['Dress','Luxury Après-Ski','Warm layers · rubber soles']
+].map(d => `<div class="stat-card"><div class="label">${d[0]}</div><div class="stat-value">${d[1]}</div><div class="stat-sub">${d[2]}</div></div>`).join('');
+$('hdrDeadline').textContent = 'Confirm by ' + DEADLINE_TEXT;
+$('footDeadline').textContent = 'Confirm by ' + DEADLINE_TEXT;
+
+// Logistics buttons
+const gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+  + '&text=' + encodeURIComponent('Holiday Boat Party VI (arrive by 7:30)')
+  + '&dates=20261213T030000Z/20261213T060000Z'
+  + '&location=' + encodeURIComponent('Newport Landing, 400 Main St., Newport Beach, CA 92661')
+  + '&details=' + encodeURIComponent("Doors close at 7:30 PM. Luxury Après-Ski dress, rubber-soled shoes only. Hors d'oeuvres and desserts, not a sit-down dinner.");
+$('logBtns').innerHTML =
+  `<a class="btn btn-primary" href="${MAPS_URL}" target="_blank" rel="noopener">Directions</a>` +
+  (PARKING_MAP_URL ? `<a class="btn btn-primary" href="${esc(PARKING_MAP_URL)}" target="_blank" rel="noopener">Parking guide &amp; map</a>` : '') +
+  `<a class="btn btn-secondary" href="${gcal}" target="_blank" rel="noopener">Add to Google Calendar</a>` +
+  `<button type="button" class="btn btn-secondary" id="icsBtn">Add to Apple / Outlook</button>`;
+$('icsBtn').onclick = () => {
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//XII//Boat Party//EN','BEGIN:VEVENT',
+    'UID:boatparty6-2026@xii','DTSTAMP:20261208T000000Z','DTSTART:20261213T030000Z','DTEND:20261213T060000Z',
+    'SUMMARY:Holiday Boat Party VI (arrive by 7:30)',
+    'LOCATION:Newport Landing\\, 400 Main St.\\, Newport Beach\\, CA 92661',
+    'DESCRIPTION:Doors close at 7:30 PM. Luxury Après-Ski dress\\, rubber-soled shoes only.',
+    'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:Holiday Boat Party VI','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = 'Holiday-Boat-Party-VI.ics'; document.body.appendChild(a); a.click(); a.remove();
+};
+
+// Mood board: only photos that actually load are shown
+$('mood').innerHTML = MOOD.map((src, i) => `<figure><img src="${esc(src)}" alt="Luxury Après-Ski mood board: puffer jackets, faux-fur hoods, chunky knit sweaters and beanies" onload="this.parentNode.classList.add('loaded')" onerror="this.parentNode.remove()"></figure>`).join('');
+
+// Confirmation
+function setPick(n) {
+  pick = n;
+  document.querySelectorAll('.choice').forEach(b => { const on = +b.dataset.n === n; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  $('guestBox').style.display = n === 2 ? 'block' : 'none';
+  if (n === 2 && !$('guestName').value) $('guestName').value = guestOnFile;
+  $('msg').textContent = ''; $('msg').className = 'msg';
+}
+document.querySelectorAll('.choice').forEach(b => b.onclick = () => setPick(+b.dataset.n));
+
+function showMsg(text, ok) { $('msg').textContent = text; $('msg').className = 'msg ' + (ok ? 'ok' : 'err'); }
+
+function summary(n, guest) {
+  return n === 0 ? "You've let us know you can't make it." : n === 1 ? "You're confirmed: just you." : `You're confirmed: you + ${guest}.`;
+}
+
+async function load() {
+  if (!code) {
+    $('cardLabel').textContent = 'Personal link needed';
+    $('hello').textContent = 'Use the link from your invitation email.';
+    $('cardSub').textContent = 'Each guest has their own confirmation link. Questions? Text Adam at (562) 537-1559.';
+    return;
+  }
+  try {
+    const d = await (await fetch(SCRIPT_URL + '?t=' + encodeURIComponent(code))).json();
+    if (!d.ok) throw new Error(d.error || 'not_found');
+    guestOnFile = d.confirmedGuest || d.rsvpGuest || '';
+    $('hello').textContent = `Hi ${d.first}, you're on the list!`;
+    const rsvp = d.rsvpCount === 2 ? `you + ${d.rsvpGuest || 'a guest'}` : 'just you';
+    if (d.closed) {
+      $('cardLabel').textContent = 'Confirmations closed';
+      $('cardSub').textContent = (d.confirmed === null ? `Your RSVP: ${rsvp}.` : summary(d.confirmed, d.confirmedGuest)) + ` To make a change, text ${d.contact}.`;
+      $('confirmUi').hidden = false;
+      setPick(d.confirmed === null ? d.rsvpCount : d.confirmed);
+      document.querySelectorAll('.choice').forEach(b => b.disabled = true);
+      $('guestName').disabled = true; $('saveBtn').hidden = true;
+      return;
+    }
+    $('cardSub').innerHTML = d.confirmed === null
+      ? `You RSVP'd for <b>${esc(rsvp)}</b>. How many of you are coming? Please confirm by <b>${esc(d.deadline)}</b>.`
+      : `${esc(summary(d.confirmed, d.confirmedGuest))} You can change it until <b>${esc(d.deadline)}</b>.`;
+    $('confirmUi').hidden = false;
+    setPick(d.confirmed === null ? d.rsvpCount : d.confirmed);
+    if (d.confirmed !== null) $('saveBtn').textContent = 'Update';
+  } catch (e) {
+    $('cardLabel').textContent = 'Hmm';
+    $('hello').textContent = e.message === 'not_found' ? "We couldn't find your RSVP." : "We couldn't load your RSVP.";
+    $('cardSub').textContent = e.message === 'not_found'
+      ? 'Double-check you used the full link from your email, or text Adam at (562) 537-1559.'
+      : 'Check your connection and refresh the page. If it keeps happening, text Adam at (562) 537-1559.';
+  }
+}
+
+$('saveBtn').onclick = async () => {
+  if (pick === null) return showMsg('Choose 0, 1 or 2.', false);
+  const guestName = $('guestName').value.trim();
+  if (pick === 2 && !guestName) { $('guestName').focus(); return showMsg("Enter your guest's full name.", false); }
+  const btn = $('saveBtn'); btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const r = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: "confirm", t: code, count: pick, guestName: pick === 2 ? guestName : "" }) });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
+    guestOnFile = d.guestName || guestOnFile;
+    showMsg(d.count === 0 ? "Got it. We'll miss you!" : d.count === 1 ? "You're confirmed. See you Dec 12!" : `You + ${d.guestName} are confirmed. See you Dec 12!`, true);
+    $('cardSub').innerHTML = `${esc(summary(d.count, d.guestName))} You can change it until <b>${esc(DEADLINE_TEXT)}</b>.`;
+    btn.textContent = 'Update';
+  } catch (e) {
+    showMsg(e instanceof TypeError ? "Couldn't reach the server. Check your connection and try again." : e.message, false);
+    btn.textContent = 'Confirm';
+  } finally { btn.disabled = false; }
+};
+
+load();
+</script>
+</body>
+</html>
