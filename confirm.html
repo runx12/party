@@ -348,6 +348,7 @@ async function load() {
   try {
     const d = await (await fetch(SCRIPT_URL + '?t=' + encodeURIComponent(code))).json();
     if (!d.ok) throw new Error(d.error || 'not_found');
+    if (!d.first || d.rsvpCount === undefined) throw new Error('bad_response'); // script not updated yet
     guestOnFile = d.confirmedGuest || d.rsvpGuest || '';
     $('hello').textContent = `Hi ${d.first}, you're on the list!`;
     const rsvp = d.rsvpCount === 2 ? `you + ${d.rsvpGuest || 'a guest'}` : 'just you';
